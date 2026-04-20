@@ -12,10 +12,11 @@ services:
     build:
       context: .
       dockerfile: ./Dockerfile
-    ports: 
+    restart: always
+    ports:
       - '8000:8000'
-    network_mode: bridge
+    network_mode: host
     extra_hosts:
       - "host.docker.internal:host-gateway"
     environment:
-      OLLAMA_HOST: http://localhost:11434
+      OLLAMA_HOST: http://0.0.0.0:11434
